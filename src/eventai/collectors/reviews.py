@@ -1,4 +1,4 @@
-"""(6) Mekan yorumlari - Google Places API (New)."""
+"""(6) Venue reviews - Google Places API (New)."""
 from ..config import GOOGLE_PLACES_API_KEY, PLACES_URL
 
 

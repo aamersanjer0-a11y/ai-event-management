@@ -1,5 +1,5 @@
-"""Trafik / toplu tasima yogunlugu tahmini: Random Forest + XGBoost vs. tarihsel ortalama.
-Egitim 2022-2023, test 2024; metrikler MAE ve RMSE."""
+"""Traffic / public transport density forecasting: Random Forest + XGBoost vs. historical average.
+Train on 2022-2023, test on 2024; metrics: MAE and RMSE."""
 import joblib
 import numpy as np
 import pandas as pd
@@ -14,7 +14,7 @@ FEATURES = ["hour", "dayofweek", "month", "is_weekend", "is_holiday"]
 def add_time_features(df: pd.DataFrame) -> pd.DataFrame:
     d = df.copy()
     dt = pd.to_datetime(d["datetime"])
-    d["hour"], d["dayofweek"] = dt.dt.hour, dt.dt.dayofweek
+    d["hour"], d["dayofweek"] = dt.dt.hour, dt.dt.day_of_week
     d["month"], d["year"] = dt.dt.month, dt.dt.year
     d["is_weekend"] = (d["dayofweek"] >= 5).astype(int)
     if "is_holiday" not in d:
@@ -31,7 +31,7 @@ def _ml_models(seed: int = 42) -> dict:
         models["xgboost"] = XGBRegressor(
             n_estimators=300, max_depth=5, learning_rate=0.08, random_state=seed, n_jobs=-1)
     except ImportError:
-        pass  # xgboost kurulu degilse yalnizca Random Forest ile devam
+        pass  # if xgboost is not installed, continue with Random Forest only
     return models
 
 
@@ -41,11 +41,11 @@ def _scores(y, pred) -> dict:
 
 
 def evaluate(df: pd.DataFrame, target: str, seed: int = 42):
-    """Dondurur: (sonuc tablosu, egitilmis ML modelleri, en iyi ML modelinin adi)."""
+    """Returns: (results table, fitted ML models, name of the best ML model)."""
     d = add_time_features(df)
     train, test = d[d["year"].isin(TRAIN_YEARS)], d[d["year"] == TEST_YEAR]
     if train.empty or test.empty:
-        raise ValueError(f"Veri {TRAIN_YEARS} egitim ve {TEST_YEAR} test yillarini icermeli.")
+        raise ValueError(f"Data must contain the training years {TRAIN_YEARS} and the test year {TEST_YEAR}.")
 
     rows, fitted = {}, {}
     base = train.groupby(["dayofweek", "hour"])[target].mean()
@@ -68,7 +68,7 @@ def predict_value(model, when, is_holiday: int = 0) -> float:
 
 
 def train_forecasters(df: pd.DataFrame, targets=("traffic_speed", "transport_density")) -> dict:
-    """Her hedef icin en iyi ML modelini dondurur: {hedef: model}."""
+    """Returns the best ML model for each target: {target: model}."""
     out = {}
     for t in targets:
         _, fitted, best = evaluate(df, t)

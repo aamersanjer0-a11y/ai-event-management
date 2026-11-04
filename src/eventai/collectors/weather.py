@@ -1,4 +1,4 @@
-"""(1) Hava durumu - Open-Meteo (saatlik, 16 gune kadar tahmin)."""
+"""(1) Weather - Open-Meteo (hourly, up to 16 days ahead)."""
 from datetime import datetime
 from functools import lru_cache
 
@@ -18,7 +18,7 @@ def _fetch(lat: float, lon: float) -> dict:
 
 
 def get_weather(lat: float, lon: float, when: datetime) -> dict:
-    """Istenen saat icin sicaklik (C), yagis (mm), ruzgar (km/h). 16 gun disinda ValueError."""
+    """Temperature (C), precipitation (mm) and wind (km/h) for the given hour. Raises ValueError beyond 16 days."""
     h = _fetch(round(lat, 3), round(lon, 3))
     i = h["time"].index(when.strftime("%Y-%m-%dT%H:00"))
     return {

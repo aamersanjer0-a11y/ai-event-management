@@ -1,4 +1,4 @@
-"""Mekan + tarih/saat -> 7 faktoru topla -> skor. Veri alinamayan faktor None olur."""
+"""Venue + date/time -> collect the 7 factors -> score. A factor without data becomes None."""
 import random
 import zlib
 from datetime import datetime
@@ -13,12 +13,12 @@ from .venues import Venue
 def _safe(fn, *a, **k):
     try:
         return fn(*a, **k)
-    except Exception:  # ag/API hatasi, kota, 16 gun siniri vb. -> faktor atlanir
+    except Exception:  # network/API error, quota, 16-day limit, etc. -> factor is skipped
         return None
 
 
 def _demo_raw(venue: Venue, when: datetime) -> dict:
-    """Cevrimdisi demo: mekan+zamandan deterministik sahte ham degerler."""
+    """Offline demo: deterministic fake raw values derived from venue + time."""
     rng = random.Random(zlib.crc32(f"{venue.name}{when.isoformat()}".encode()))
     return {
         "weather": {"temp_c": rng.uniform(2, 34), "precip_mm": rng.choice([0, 0, 0, 0.5, 3]),
@@ -45,7 +45,7 @@ def collect_raw(venue: Venue, when: datetime, forecasters=None, tiles=None) -> d
         from .collectors.connectivity import speed_from_tiles
         raw["download_mbps"] = _safe(speed_from_tiles, tiles, venue.lat, venue.lon)
     raw["traffic_speed"] = raw["transport_density"] = None
-    if forecasters:  # opsiyonel faktorler: egitilmis model varsa tahmin et
+    if forecasters:  # optional factors: predict if trained models are available
         raw["traffic_speed"] = _safe(
             predict_value, forecasters["traffic_speed"], when, int(holiday))
         raw["transport_density"] = _safe(

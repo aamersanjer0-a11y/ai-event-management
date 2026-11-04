@@ -1,19 +1,19 @@
-"""7 faktoru 0-100 arasi puana cevirir ve agirlikli uygunluk skoruna birlestirir."""
+"""Converts the 7 factors to 0-100 scores and combines them into a weighted suitability score."""
 from dataclasses import dataclass
 
 from .config import WEIGHTS
 
 
 def _lin(x, bad, good):
-    """x=bad -> 0, x=good -> 100 (dogrusal, 0-100'e kirpilir). bad/good ters siralanabilir."""
+    """x=bad -> 0, x=good -> 100 (linear, clipped to 0-100). bad/good may be in reverse order."""
     return max(0.0, min(100.0, (x - bad) / (good - bad) * 100))
 
 
 def weather_score(temp_c, precip_mm, wind_kmh) -> float:
     s = 100.0
-    s -= min(60.0, precip_mm * 20)                          # yagis
-    s -= min(40.0, max(0.0, 15 - temp_c, temp_c - 25) * 3)  # ideal 15-25 C
-    s -= min(30.0, max(0.0, wind_kmh - 20) * 2)             # 20 km/h ustu ruzgar
+    s -= min(60.0, precip_mm * 20)                          # precipitation
+    s -= min(40.0, max(0.0, 15 - temp_c, temp_c - 25) * 3)  # ideal range 15-25 C
+    s -= min(30.0, max(0.0, wind_kmh - 20) * 2)             # wind above 20 km/h
     return max(0.0, s)
 
 
@@ -22,7 +22,7 @@ def traffic_score(speed_kmh) -> float:
 
 
 def transport_density_score(density) -> float:
-    return _lin(density, 1.0, 0.0)  # density 0-1 (1 = tamamen dolu)
+    return _lin(density, 1.0, 0.0)  # density 0-1 (1 = completely full)
 
 
 def connectivity_score(down_mbps) -> float:
@@ -42,7 +42,7 @@ def accessibility_score(distance_m) -> float:
 
 
 def combine(scores: dict) -> float:
-    """None olan (verisi olmayan/opsiyonel) faktorler atlanir, agirliklar yeniden normalize edilir."""
+    """Factors that are None (no data / optional) are skipped and the weights are re-normalized."""
     avail = {k: v for k, v in scores.items() if v is not None}
     if not avail:
         return 0.0
@@ -51,14 +51,14 @@ def combine(scores: dict) -> float:
 
 
 def label(total: float) -> str:
-    return "Uygun" if total >= 75 else "Orta" if total >= 50 else "Riskli"
+    return "Suitable" if total >= 75 else "Moderate" if total >= 50 else "Risky"
 
 
 @dataclass
 class ScoreResult:
     total: float
-    factors: dict   # faktor -> 0-100 puan (None = veri yok)
-    raw: dict       # ham degerler (gosterim icin)
+    factors: dict   # factor -> 0-100 score (None = no data)
+    raw: dict       # raw values (for display)
 
     @property
     def label(self) -> str:

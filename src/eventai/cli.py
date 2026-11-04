@@ -1,5 +1,5 @@
-"""python -m eventai.cli evaluate            -> model karsilastirmasi (MAE/RMSE)
-python -m eventai.cli score --offline       -> ornek skor"""
+"""python -m eventai.cli evaluate            -> model comparison (MAE/RMSE)
+python -m eventai.cli score --offline       -> sample score"""
 import argparse
 from datetime import datetime
 from pathlib import Path
@@ -16,14 +16,14 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("evaluate")
     s = sub.add_parser("score")
-    s.add_argument("--venue", type=int, default=0, help="PRESETS indeksi")
+    s.add_argument("--venue", type=int, default=0, help="index into PRESETS")
     s.add_argument("--when", default=None, help="YYYY-MM-DDTHH:00")
     s.add_argument("--offline", action="store_true")
     a = ap.parse_args()
 
     if a.cmd == "evaluate":
         df = synthetic.make_hourly()
-        print("Veri: SENTETIK (gercek IBB CSV'leri gelince collectors/ibb.py ile degistir)\n")
+        print("Data: SYNTHETIC (replace with the real IBB CSVs via collectors/ibb.py)\n")
         for target in ("traffic_speed", "transport_density"):
             table, fitted, best = forecast.evaluate(df, target)
             print(f"== {target} (en iyi ML: {best})\n{table.round(3)}\n")

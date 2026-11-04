@@ -8,4 +8,4 @@ pip install -e ".[dev]"
 [ -f .env ] || cp .env.example .env
 python scripts/check_env.py
 python -m pytest -q
-echo "Hazir. Aktif etmek icin: source .venv/bin/activate"
+echo "Done. To activate: source .venv/bin/activate"

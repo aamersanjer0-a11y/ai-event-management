@@ -1,4 +1,4 @@
-"""(5) Cakisan etkinlikler ve resmi tatiller - holidays kutuphanesi + API-Football."""
+"""(5) Conflicting events and public holidays - holidays library + API-Football."""
 from datetime import date
 
 from ..config import API_FOOTBALL_KEY, API_FOOTBALL_URL, TZ
@@ -11,12 +11,12 @@ def is_public_holiday(d: date) -> bool:
         import holidays
 
         return d in holidays.country_holidays("TR")
-    except ImportError:  # kutuphane yoksa sabit tarihli resmi tatiller
+    except ImportError:  # fallback to fixed-date public holidays if the library is missing
         return (d.month, d.day) in _FIXED
 
 
 def football_matches(d: date, city: str = "stanbul") -> int:
-    """O gun Istanbul'da oynanan mac sayisi (API-Football)."""
+    """Number of matches played in Istanbul on that day (API-Football)."""
     import requests
 
     r = requests.get(

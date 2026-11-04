@@ -1,9 +1,9 @@
-"""Merkezi ayarlar: faktor agirliklari, API adresleri, egitim/test yillari."""
+"""Central settings: factor weights, API URLs, training/test years."""
 import os
 
 TZ = "Europe/Istanbul"
 
-# 7 faktorun toplam puandaki agirliklari (normalize edilir)
+# Weights of the 7 factors in the total score (normalized at runtime)
 WEIGHTS = {
     "weather": 0.20,
     "traffic": 0.15,
@@ -13,7 +13,7 @@ WEIGHTS = {
     "reviews": 0.10,
     "accessibility": 0.20,
 }
-# IBB 2024 verisi yeni yayinlanmazsa bu iki faktor opsiyonel kalir (None -> hesaba katilmaz)
+# If newer IBB data is not published, these two factors stay optional (None -> ignored)
 OPTIONAL_FACTORS = {"traffic", "transport_density"}
 
 TRAIN_YEARS = (2022, 2023)

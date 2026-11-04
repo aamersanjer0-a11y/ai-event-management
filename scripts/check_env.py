@@ -1,4 +1,4 @@
-"""Ortam dogrulama: python scripts/check_env.py"""
+"""Environment check: python scripts/check_env.py"""
 import importlib
 import sys
 
@@ -10,9 +10,9 @@ for name in REQUIRED:
         m = importlib.import_module(name)
         print(f"  OK       {name:12s} {getattr(m, '__version__', '')}")
     except ImportError:
-        print(f"  EKSIK    {name}")
+        print(f"  MISSING  {name}")
         missing.append(name)
 if missing:
-    print("\nEksik paketler var -> pip install -e \".[dev]\"")
+    print("\nMissing packages -> pip install -e \".[dev]\"")
     sys.exit(1)
-print("\nOrtam hazir.")
+print("\nEnvironment ready.")

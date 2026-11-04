@@ -1,4 +1,4 @@
-"""Daha iyi saat / mekan onerisi. evaluator: callable(venue, datetime) -> ScoreResult."""
+"""Better time / venue recommendations. evaluator: callable(venue, datetime) -> ScoreResult."""
 from datetime import datetime, timedelta
 
 

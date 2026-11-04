@@ -6,4 +6,4 @@ pip install -e ".[dev]"
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 python scripts\check_env.py
 python -m pytest -q
-Write-Host "Hazir. Aktif etmek icin: .\.venv\Scripts\Activate.ps1"
+Write-Host "Done. To activate: .\.venv\Scripts\Activate.ps1"

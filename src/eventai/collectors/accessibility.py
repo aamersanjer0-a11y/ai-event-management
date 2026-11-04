@@ -1,11 +1,11 @@
-"""(7) Ulasim erisilebilirligi - OpenStreetMap (Overpass) ile en yakin metro/otobus duragi."""
+"""(7) Transport accessibility - nearest metro/bus stop via OpenStreetMap (Overpass)."""
 import numpy as np
 
 from ..config import OVERPASS_URL
 
 
 def haversine_m(lat1, lon1, lat2, lon2):
-    """Iki koordinat arasi mesafe (metre). Skaler veya numpy dizisi kabul eder."""
+    """Distance between two coordinates in meters. Accepts scalars or numpy arrays."""
     r = 6371000.0
     p1, p2 = np.radians(lat1), np.radians(lat2)
     dphi, dl = p2 - p1, np.radians(lon2) - np.radians(lon1)
@@ -14,7 +14,7 @@ def haversine_m(lat1, lon1, lat2, lon2):
 
 
 def nearest_station_m(lat: float, lon: float, radius_m: int = 2000):
-    """En yakin istasyon/durak mesafesi (m); yaricap icinde yoksa None."""
+    """Distance (m) to the nearest station/stop; None if none within the radius."""
     import requests
 
     q = (f'[out:json][timeout:25];('
