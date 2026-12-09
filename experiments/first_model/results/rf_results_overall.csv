@@ -1,0 +1,7 @@
+model,MAE,RMSE,MAE_gain_%,RMSE_gain_%
+historical average (baseline),1.506,2.198,0.0,0.0
+RF A: calendar,1.419,2.105,5.8,4.2
+RF B: calendar+holiday,1.284,1.87,14.7,14.9
+RF C: calendar+holiday+match,1.28,1.866,15.0,15.1
+RF D: calendar+holiday+match+all weather (10 vars),1.293,1.873,14.1,14.8
+RF E: calendar+holiday+match+4 weather,1.279,1.857,15.1,15.5
