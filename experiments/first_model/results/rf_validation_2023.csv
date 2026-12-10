@@ -1,0 +1,7 @@
+model,val_MAE_2023,val_RMSE_2023
+baseline,1.59,2.193
+A: calendar,1.52,2.115
+B: calendar+holiday,1.449,1.959
+C: calendar+holiday+match,1.448,1.956
+D: calendar+holiday+match+all weather (10 vars),1.43,1.933
+E: calendar+holiday+match+4 weather,1.403,1.904

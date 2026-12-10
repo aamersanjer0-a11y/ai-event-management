@@ -1,0 +1,8 @@
+metric,value
+MAE_mean_5seeds,1.2798
+MAE_sd,0.0004
+RMSE_mean_5seeds,1.8588
+RMSE_sd,0.0002
+gain_CI_low,11.8806
+gain_CI_med,14.9831
+gain_CI_high,18.4559
